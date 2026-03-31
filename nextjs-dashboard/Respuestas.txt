@@ -1,0 +1,76 @@
+1. ¿Qué es Next.js y por qué se dice que es el framework de React más popular?
+Es un framework basado en React y se considera el más popular porque ofrece funcionalidades destacadas para el desarrollo web, tales como optimizaciones automáticas, rutas de APIs, renderización en el servidor (SSR/SSG), soporte nativo para CSS Modules y optimización de imágenes. Todo esto facilita y acelera significativamente el flujo de desarrollo.
+
+2. ¿Cuál es el comando exacto con npx para inicializar un proyecto de Next.js asegurando usar la última versión?
+npx create-next-app@latest
+
+3. ¿Cuál es el comando utilizado para levantar el entorno de desarrollo y en qué puerto se ejecuta por defecto?
+El comando es npm run dev y, por defecto, se ejecuta en el puerto 3000.
+
+4. ¿Qué función cumple el comando npm run build en un proyecto de Next.js?
+Sirve para crear y empaquetar (build) la aplicación con todas las optimizaciones de producción listas para ser desplegadas en un servidor.
+
+5. Describe para qué sirven las carpetas "public" y "app":
+
+public: Sirve para alojar todos los archivos estáticos que quieres servir en tu web, como imágenes, videos, audios o fuentes.
+
+app: Es la carpeta más importante y el núcleo del framework (App Router). En ella se crean las subcarpetas y archivos para definir todas las rutas visuales de la aplicación.
+
+6. ¿Qué es un CSS MODULE y cómo se usan?
+Es una técnica nativa de Next.js para aislar estilos CSS y evitar conflictos. Se crea un archivo con la extensión .module.css (ejemplo: home.module.css). Para usarlos, se importan en el componente (import Styles from './home.module.css') y se aplican como una propiedad del objeto importado (className={Styles.shape}). Next.js genera automáticamente un identificador único (hash) para que los estilos no colisionen con otros componentes.
+
+7. ¿Qué hace el componente Layout.tsx?
+Es un componente que sirve para envolver a la página principal o a subrutas específicas. Su objetivo es mantener una estructura fija (como el header, sidebar o footer) para que esa parte de la interfaz no se recargue ni cambie mientras el usuario navega entre distintas páginas.
+
+8. ¿Qué es el enrutamiento?
+Es el sistema mediante el cual se determina qué componente visual o página debe cargar el navegador dependiendo de la URL en la que se encuentre el usuario.
+
+9. ¿Cuál es la diferencia entre el componente <Image> y la etiqueta <img>?
+<img>: No está optimizada; descarga la imagen original completa, lo que puede causar problemas de rendimiento o saltos visuales (layout shift).
+<Image> (de Next.js): Optimiza el peso automáticamente, sirve formatos modernos (como WebP), requiere definir alto y ancho para evitar saltos visuales y cuenta con carga diferida (lazy load) por defecto.
+
+10. ¿Qué es el Lazy Load?
+Es una técnica de optimización donde los recursos pesados (como las imágenes) no se descargan desde el inicio, sino que esperan hasta que el usuario hace scroll y el elemento entra en su rango de visión.
+
+11. ¿Cuál es el funcionamiento del código de imágenes con breakpoints y en qué momento se muestra cada una?
+Se utilizan clases de Tailwind para mostrar u ocultar imágenes según el tamaño de la pantalla. En dispositivos móviles se oculta la versión de escritorio y se carga la del teléfono; al cruzar el breakpoint (ej. md), ocurre lo contrario. Gracias al Lazy Load, el navegador solo descarga la imagen que corresponde al tamaño de pantalla actual.
+
+12. ¿Cómo funciona el enrutamiento en Next.js?
+Funciona a través de carpetas dentro del directorio app (File System Routing). Al crear una carpeta (ej. dashboard) y colocar dentro un archivo llamado page.tsx que exporte un componente por defecto, Next.js crea automáticamente esa ruta en la aplicación.
+
+13. ¿Qué es una ruta en el contexto web y dónde las hemos visto en la clase?
+Una ruta es el camino en la URL para acceder a una sección. En clase las hemos visto en las APIs, donde al final de la URL añadíamos /nombre_tabla para referirnos a una tabla específica de nuestra base de datos.
+
+14. ¿Qué arrojó a MiduDev el localhost:3000/dashboard y dónde hemos visto esos errores en la clase?
+Arrojó un error 404 (Página no encontrada). Esto ocurrió porque intentó acceder a la ruta antes de crear la carpeta y el archivo page.tsx. En clase lo vimos cuando en Postman intentamos consultar una tabla que no existe en nuestra base de datos.
+
+15. ¿Qué es el File System Routing?
+Es la técnica donde la jerarquía de directorios y archivos dentro de la carpeta app dicta directamente las URLs públicas de la aplicación, eliminando la necesidad de configurar un archivo de rutas externo.
+
+16. ¿Cómo funcionan las rutas anidadas?
+Se crean anidando carpetas. Si creas la carpeta customers dentro de dashboard, y añades un page.tsx, Next.js genera automáticamente la URL combinada: /dashboard/customers.
+
+17. ¿Por qué es necesario usar "export default" en las vistas?
+Es un requisito estricto de Next.js. El framework necesita que se exporte la función de la vista como export default en los archivos page.tsx y layout.tsx para identificar exactamente qué componente de React debe renderizar en esa ruta.
+
+18. ¿Para qué sirve el componente <Link>?
+Sirve para gestionar la navegación entre páginas desde el lado del cliente (Client-side Navigation). Permite moverse a otra URL dentro de la aplicación de forma instantánea sin que el navegador tenga que recargar toda la página.
+
+19. ¿Qué se carga cuando usamos <a> y qué cuando se usa <Link>?
+Con <a>: Se recarga la web desde cero, se destruye el estado actual y el navegador vuelve a descargar todos los recursos (HTML, JS, CSS).
+Con <Link>: Solo se carga y renderiza la porción de la interfaz que cambia, manteniendo una navegación fluida y rápida.
+
+20. ¿Qué es un Hook?
+Son funciones de React que permiten "engancharse" al ciclo de vida y al estado de los componentes. Next.js provee hooks personalizados (como los de next/navigation) para interactuar con el enrutador.
+
+21. ¿Qué hooks utiliza MiduDev en la sesión?
+Utiliza el hook usePathname() para leer la URL actual del usuario y así poder resaltar o aplicar estilos activos al botón de navegación correspondiente.
+
+22. ¿Por qué ocurre el error de "Server Component" al usar hooks?
+Ocurre porque, por defecto, todos los componentes en el App Router son "Server Components". Como los hooks (como usePathname) o la interactividad dependen del navegador (cliente), se debe añadir la directiva 'use client' en la primera línea del archivo para habilitarlos.
+
+23. ¿Es posible ejecutar componentes de React en el cliente y el servidor?
+Sí. Con la arquitectura de Server Components, es posible tener componentes que obtienen datos directamente en el servidor (backend) y otros componentes en el cliente (frontend) que manejan la interactividad y los estados.
+
+24. ¿Qué es el Code Splitting?
+Es un proceso inteligente de Next.js que divide el código de la aplicación en trozos más pequeños (chunks). De esta forma, el usuario solo descarga el código JavaScript necesario para la página que está visitando, haciendo que la carga inicial sea mucho más veloz.
